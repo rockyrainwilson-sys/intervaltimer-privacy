@@ -13,40 +13,45 @@
     p, li { font-size: 15px; }
     .meta { color: #5b6472; font-size: 14px; }
     .note { padding: 12px 14px; background: #f0f7ee; border-left: 4px solid #6da83c; border-radius: 6px; }
+    .key { padding: 6px 14px 10px; background: #fff8e6; border-left: 4px solid #d99a00; border-radius: 6px; }
+    .key p { font-weight: 600; }
     .refs { font-size: 13px; color: #5b6472; word-break: break-all; }
     @media (prefers-color-scheme: dark) {
       body { background: #11151a; color: #e7edf3; }
       main { background: #1b2027; }
       .meta, .refs { color: #9aa7b4; }
       .note { background: #1f2b1c; }
+      .key { background: #2b2414; }
     }
   </style>
 </head>
 <body>
 <main>
   <h1>秒动隐私政策</h1>
-  <p class="meta">生效日期：2026-12-22　|　更新日期：2026-12-22<br />应用名称：秒动（包名：com.rockyrain.intervaltimer）<br />开发者：顾宇石　|　联系邮箱：rockyrain@163.com</p>
+  <p class="meta">生效日期：2026-12-24　|　更新日期：2026-12-24<br />应用名称：秒动（包名：com.rockyrain.intervaltimer）<br />开发者：顾宇石　|　联系邮箱：rockyrain@163.com</p>
 
-  <p class="note">秒动是本地运动间歇计时工具，不创建账号，应用自身不收集、上传、共享或出售个人信息，不接入广告、统计或第三方数据服务。语音识别使用 HarmonyOS 系统 Core Speech Kit 离线语音服务，按华为官方说明在设备端处理，不上传服务器、不留存原始音频与识别结果。</p>
+  <p class="note"><strong>重点说明：</strong>本应用不创建账号，不接入广告、统计或第三方 SDK，不向开发者服务器上传、不向第三方共享或出售个人信息。仅在您主动使用语音功能时，本应用才会通过麦克风临时采集您的语音（录音），用于把语音实时转换为计时指令；录音在设备端识别，不保存录音文件、不上传服务器。</p>
 
-  <h2>一、应用自身不收集哪些信息</h2>
-  <p>秒动不要求注册或登录，不收集姓名、手机号、邮箱、位置、通讯录、设备标识符、广告标识符等个人信息；不进行用户画像、统计分析或个性化推荐。本应用未申请网络权限，没有自建服务器，也不集成第三方 SDK。</p>
+  <h2>一、我们如何处理您的个人信息</h2>
+  <div class="key">
+    <p>1. 用户内容-录音（语音）。使用场景：应用功能（语音设定训练方案与训练中的全程语音控制）。使用目的：将您说出的语音实时转换为开始、暂停、继续、跳过、结束等计时指令。处理方式与范围：仅在您同意本隐私政策并主动使用语音功能后，本应用才申请麦克风权限并临时采集语音；音频只在设备内存中短暂缓冲并送入 HarmonyOS 系统 Core Speech Kit 离线语音服务，在设备端实时识别。识别完成后不保存录音文件，不将音频或识别出的文本上传至服务器，也不将其用于广告、用户画像或与语音指令无关的用途。本应用未申请网络权限。</p>
+    <p>2. 本机方案与训练历史。您创建的计时方案、预设和训练历史仅保存在本机应用沙箱内，不会上传到服务器，您可以在应用内删除或卸载应用清除。</p>
+    <p>3. 本应用不收集姓名、手机号、邮箱、位置、通讯录、设备标识符、广告标识符等信息；不进行统计分析、个性化推荐；没有自建服务器，不集成第三方 SDK。</p>
+  </div>
 
   <h2>二、权限说明</h2>
-  <ul>
-    <li><strong>麦克风（ohos.permission.MICROPHONE）：</strong>仅在您主动使用语音设定方案或训练中使用语音控制时启用，用于把您说出的计时指令转换为应用操作。语音识别由 HarmonyOS 系统 Core Speech Kit 的离线语音服务在设备端处理；根据华为官方文档，当前仅支持离线模式，原始音频与识别结果不会上传至服务器，也不会被保留。本应用不保存录音；您可随时在系统设置中撤回该权限，撤回后仍可手动操作计时器。</li>
-    <li><strong>振动（ohos.permission.VIBRATE）：</strong>仅用于训练阶段切换和计时结束时的触觉提示。</li>
-  </ul>
-  <p>除上述权限外，本应用不申请其他权限，不读取您的健康数据、相册或文件。语音识别当前仅支持中国大陆地区设备，其他地区可能无法使用语音控制，但手动计时功能不受影响。</p>
+  <p>麦克风（ohos.permission.MICROPHONE）：用于您主动发起的语音设定与训练语音控制。首次使用语音功能时才会向您申请权限并同时告知使用目的；在您同意隐私政策前，本应用不会申请麦克风权限、不会初始化语音采集或录音。若您拒绝麦克风权限，仍可正常使用全部手动计时功能，本应用不会反复弹窗申请。您可以在本应用“设置 → 隐私与权限 → 撤回同意”中撤回同意，也可以在系统设置中管理麦克风权限；撤回后本应用立即停止语音识别和麦克风使用。</p>
+  <p>振动（ohos.permission.VIBRATE）：仅用于训练阶段切换和计时结束时的触觉提示。</p>
+  <p>除上述权限外，本应用不申请其他权限，不读取您的健康数据、相册或文件。语音识别当前仅支持中国大陆地区设备，其他地区可能无法使用语音功能，但手动计时不受影响。</p>
 
   <h2>三、本地数据与存储</h2>
-  <p>您创建的计时方案、预设和训练历史仅保存在本机应用沙箱内，不会上传到服务器。您可以在应用内删除方案或历史，或通过卸载应用清除本地数据。</p>
+  <p>您创建的计时方案、预设和训练历史仅保存在本机应用沙箱内，不会上传到服务器。语音识别的临时音频仅存在于设备内存，识别结束后释放，不写入文件。您可以在应用内删除方案或历史，或通过卸载应用清除全部本地数据。</p>
 
   <h2>四、共享、转让与公开披露</h2>
-  <p>由于应用自身不收集个人信息，不存在向第三方共享、转让或公开披露个人信息的情形。本应用不集成第三方 SDK。系统语音服务由 HarmonyOS 提供，其数据处理规则以本政策第九节所列华为官方文档为准。</p>
+  <p>本应用不向任何第三方共享、转让或公开披露您的个人信息，也不出售个人信息。语音识别调用 HarmonyOS 系统提供的 Core Speech Kit 能力，并在设备端完成；本应用未申请网络权限，不存在向开发者服务器或第三方服务器上传音频、识别文本的情形。</p>
 
-  <h2 id="rights">五、您的权利</h2>
-  <p>您可以通过系统设置管理麦克风权限，在应用内删除方案和历史记录，或卸载应用清除全部本地数据。如对本隐私政策有疑问，请通过 rockyrain@163.com 与我们联系，我们将在合理期限内答复。</p>
+  <h2>五、您的权利</h2>
+  <p>您可以在本应用“设置 → 隐私与权限”中随时查看本隐私政策、撤回同意；撤回后本应用立即停止语音识别和麦克风使用，并返回隐私政策同意页。您也可以在系统设置中管理麦克风权限，在应用内删除方案和历史记录，或卸载应用清除本地数据。如对本隐私政策有疑问、需要查阅删除或投诉举报，请通过 rockyrain@163.com 与我们联系，我们将在 15 个工作日内受理并答复。</p>
 
   <h2>六、未成年人保护</h2>
   <p>本应用为通用运动计时工具，不面向未成年人收集任何个人信息。未成年人应在监护人指导下使用。</p>
@@ -55,14 +60,15 @@
   <p>如本应用的功能或数据处理方式发生变化，我们会更新本隐私政策并在应用内及商店页面同步更新，重大变更将通过应用更新说明提示。</p>
 
   <h2>八、联系方式</h2>
-  <p>开发者：顾宇石<br />联系邮箱：rockyrain@163.com</p>
+  <p>开发者：顾宇石　联系邮箱：rockyrain@163.com</p>
 
-  <h2>九、官方说明参考（截至 2026-12-22）</h2>
+  <h2>九、官方说明参考（截至 2026-12-24）</h2>
   <ul class="refs">
     <li>语音识别模式与仅支持离线模式：<a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-references/speechrecognizer">https://developer.huawei.com/consumer/cn/doc/harmonyos-references/speechrecognizer</a></li>
     <li>Core Speech Kit 介绍与适用范围：<a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/core-speech-kit-introduction">https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/core-speech-kit-introduction</a></li>
     <li>Personal Data Processing 说明：<a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/core-speech-kit-personal-data">https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/core-speech-kit-personal-data</a></li>
     <li>华为开发者问答（麦克风权限与音频数据说明）：<a href="https://developer.huawei.com/consumer/cn/forum/topic/0202173840961828125">https://developer.huawei.com/consumer/cn/forum/topic/0202173840961828125</a></li>
+    <li>AppGallery 隐私标签服务说明：<a href="https://developer.huawei.com/consumer/cn/doc/doccenter-submission/privacy-label">https://developer.huawei.com/consumer/cn/doc/doccenter-submission/privacy-label</a></li>
   </ul>
 </main>
 </body>
